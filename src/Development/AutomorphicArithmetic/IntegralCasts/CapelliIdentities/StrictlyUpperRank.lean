@@ -25,22 +25,13 @@ theorem UpperTheory.Reformulated.B.StrictlyUpperRank.rank_add_le_of_pow_ne_zero.
                     (@Monoid.toNPow (Matrix n n 𝕜)
                       (@Semiring.toMonoid (Matrix n n 𝕜)
                         (@Matrix.semiring n 𝕜
-                          (@DivisionSemiring.toSemiring 𝕜
-                            (@Semifield.toDivisionSemiring 𝕜
-                              (@Field.toSemifield 𝕜
-                                (@NormedField.toField 𝕜
-                                  (@DenselyNormedField.toNormedField 𝕜 (@RCLike.toDenselyNormedField 𝕜 inst))))))
+                          (@DivisionSemiring.toSemiring 𝕜 (@Semifield.toDivisionSemiring 𝕜 (@Field.toSemifield 𝕜 (@NormedField.toField 𝕜 (@DenselyNormedField.toNormedField
+  𝕜 (@RCLike.toDenselyNormedField 𝕜 inst))))))
                           inst_1 fun (a b : n) ↦ @LinearOrder.toDecidableEq n inst_2 a b)))))
                 X k i j)
-              (@OfNat.ofNat 𝕜 (nat_lit 0)
-                (@Zero.toOfNat0 𝕜
-                  (@MulZeroClass.toZero 𝕜
-                    (@instMulZeroClassOfSemiring 𝕜
-                      (@DivisionSemiring.toSemiring 𝕜
-                        (@Semifield.toDivisionSemiring 𝕜
-                          (@Field.toSemifield 𝕜
-                            (@NormedField.toField 𝕜
-                              (@DenselyNormedField.toNormedField 𝕜 (@RCLike.toDenselyNormedField 𝕜 inst)))))))))) →
+              (@OfNat.ofNat 𝕜 (nat_lit 0) (@Zero.toOfNat0 𝕜 (@MulZeroClass.toZero 𝕜 (@instMulZeroClassOfSemiring 𝕜 (@DivisionSemiring.toSemiring 𝕜
+  (@Semifield.toDivisionSemiring 𝕜 (@Field.toSemifield 𝕜 (@NormedField.toField 𝕜 (@DenselyNormedField.toNormedField 𝕜 (@RCLike.toDenselyNormedField
+  𝕜 inst)))))))))) →
             @LE.le Nat instLENat
               (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@UpperTheory.Reformulated.B.StrictlyUpperRank.rankBelow n inst_1 inst_2 i) k)
               (@UpperTheory.Reformulated.B.StrictlyUpperRank.rankBelow n inst_1 inst_2 j) := by
