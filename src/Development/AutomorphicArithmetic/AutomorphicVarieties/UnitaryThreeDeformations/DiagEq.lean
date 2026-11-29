@@ -3,6 +3,7 @@ module
 public import Development.AutomorphicArithmetic.AutomorphicVarieties.UnitaryThreeDeformations.FiniteResidue
 public import Development.AutomorphicArithmetic.AutomorphicVarieties.UnitaryThreeDeformations.MapDiagonalRepMatrixEq
 public import Development.AutomorphicArithmetic.AutomorphicVarieties.CurveDVRSpecialization.IsUnitOrIsUnitOfAddOne
+public import Development.AutomorphicArithmetic.AutomorphicVarieties.UnitaryThreeDeformations.TriCanon
 
 @[expose] public section
 
@@ -35,31 +36,6 @@ private theorem tc_res_conj {R : Type} [CommRing R] [IsLocalRing R] (h : GL (Fin
   have : (((h⁻¹ : GL (Fin 3) R) : Matrix (Fin 3) (Fin 3) R) * X * h).map (residue R) = X.map (residue R) := by
     rw [Matrix.map_mul, Matrix.map_mul, (tc_res h hh).1, (tc_res h hh).2, Matrix.one_mul, Matrix.mul_one]
   exact congrFun (congrFun this a) b
-
-private theorem tc_unit {O : Type} [CommRing O] (t : Oˣ) (ht : IsUnit ((t : O) ^ 2 - 1)) (a b : Fin 3)
-    (hab : a ≠ b) : IsUnit (((t ^ wt1 a : Oˣ) : O) - ((t ^ wt1 b : Oˣ) : O)) := by
-  have e : (t : O) * ((t⁻¹ : Oˣ) : O) = 1 := Units.mul_inv t
-  have h1 : IsUnit ((t : O) - 1) := by
-    rw [show (t : O) ^ 2 - 1 = ((t : O) - 1) * (t + 1) by ring] at ht
-    exact isUnit_of_mul_isUnit_left ht
-  have h2 : IsUnit ((t : O) - ((t⁻¹ : Oˣ) : O)) := by
-    have := ht.mul (t⁻¹).isUnit
-    convert this using 1
-    linear_combination (-(t : O)) * e
-  have h3 : IsUnit (1 - ((t⁻¹ : Oˣ) : O)) := by
-    have := h1.mul (t⁻¹).isUnit
-    convert this using 1
-    linear_combination (-1 : O) * e
-  have h1' := h1.neg
-  have h2' := h2.neg
-  have h3' := h3.neg
-  rw [neg_sub] at h1' h2' h3'
-  have w0 : wt1 0 = 1 := rfl
-  have w1 : wt1 1 = 0 := rfl
-  have w2 : wt1 2 = -1 := rfl
-  fin_cases a <;> fin_cases b <;>
-    simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, w0, w1, w2, zpow_one, zpow_zero, _root_.zpow_neg,
-      Units.val_one, ne_eq, not_true_eq_false] at hab ⊢ <;> assumption
 
 private theorem unit_eq_one_of_pow_eq_one_of_residue_one {R : Type} [CommRing R] [IsLocalRing R] (u : Rˣ) (N : ℕ) (hN : IsUnit (N : R))
     (h1 : (u : R) - 1 ∈ maximalIdeal R) (h2 : u ^ N = 1) : u = 1 := by

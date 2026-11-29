@@ -34,7 +34,7 @@ private theorem tc_res_conj {R : Type} [CommRing R] [IsLocalRing R] (h : GL (Fin
     rw [Matrix.map_mul, Matrix.map_mul, (tc_res h hh).1, (tc_res h hh).2, Matrix.one_mul, Matrix.mul_one]
   exact congrFun (congrFun this a) b
 
-private theorem tc_unit {O : Type} [CommRing O] (t : Oˣ) (ht : IsUnit ((t : O) ^ 2 - 1)) (a b : Fin 3)
+theorem tc_unit {O : Type} [CommRing O] (t : Oˣ) (ht : IsUnit ((t : O) ^ 2 - 1)) (a b : Fin 3)
     (hab : a ≠ b) : IsUnit (((t ^ wt1 a : Oˣ) : O) - ((t ^ wt1 b : Oˣ) : O)) := by
   have e : (t : O) * ((t⁻¹ : Oˣ) : O) = 1 := Units.mul_inv t
   have h1 : IsUnit ((t : O) - 1) := by
