@@ -18,7 +18,7 @@ private theorem entIn_sub_iff {C : Type} [CommRing C] (I : Ideal C) (X Y : Matri
     simp only [Matrix.map_apply] at hab
     simpa [Matrix.sub_apply] using Ideal.Quotient.eq.mp hab
 
-private theorem congOne_iff {C : Type} [CommRing C] (I : Ideal C) (h : GL (Fin 3) C) :
+theorem congOne_iff {C : Type} [CommRing C] (I : Ideal C) (h : GL (Fin 3) C) :
     CongOne I h ↔ GeneralLinearGroup.map (Ideal.Quotient.mk I) h = 1 := by
   unfold CongOne
   rw [entIn_sub_iff, Matrix.map_one _ (map_zero _) (map_one _)]
