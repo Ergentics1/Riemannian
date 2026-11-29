@@ -18,10 +18,10 @@ theorem UpperTheory.Reformulated.B.StandardLattice.aux2 :
 
 @[reducible] noncomputable def UpperTheory.Reformulated.B.StandardLattice.Ml : (l : ℕ) → [hl : Fact (Nat.Prime l)] → (K : Type) → [inst : Field K] → Submonoid (NumberField.RingOfIntegers K) := fun (l : Nat) [hl : Fact (Nat.Prime l)] (K : Type) [inst : Field K] ↦
       @Algebra.algebraMapSubmonoid Int Int.instCommSemiring (@NumberField.RingOfIntegers K inst)
-        (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst)
-          (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst)))
-        (@Ring.toIntAlgebra (@NumberField.RingOfIntegers K inst)
-          (@CommRing.toRing (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst)))
+        (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst) (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
+  (@NumberField.instCommRingRingOfIntegers K inst)))
+        (@Ring.toIntAlgebra (@NumberField.RingOfIntegers K inst) (@CommRing.toRing (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K
+  inst)))
         (@Ideal.primeCompl Int Int.instSemiring (UpperTheory.Reformulated.B.StandardLattice.pZ l) (@UpperTheory.Reformulated.B.StandardLattice.aux2 l hl))
 
 @[reducible] noncomputable def UpperTheory.Reformulated.B.StandardLattice.Rl :
@@ -36,34 +36,19 @@ theorem UpperTheory.Reformulated.B.StandardLattice.aux5 :
       @IsLocalization (@NumberField.RingOfIntegers K inst)
         (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))
         (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)
-        (@Localization (@NumberField.RingOfIntegers K inst)
-          (@CommSemiring.toCommMonoid (@NumberField.RingOfIntegers K inst)
-            (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
-              (@NumberField.instCommRingRingOfIntegers K inst)))
-          (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst))
-        (@OreLocalization.instCommSemiring (@NumberField.RingOfIntegers K inst)
-          (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))
-          (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)
-          (@OreLocalization.oreSetComm (@NumberField.RingOfIntegers K inst)
-            (@CommSemiring.toCommMonoid (@NumberField.RingOfIntegers K inst)
-              (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
-                (@NumberField.instCommRingRingOfIntegers K inst)))
-            (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)))
-        (@OreLocalization.instAlgebra (@NumberField.RingOfIntegers K inst)
-          (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst)
-            (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
-              (@NumberField.instCommRingRingOfIntegers K inst)))
-          (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)
-          (@OreLocalization.oreSetComm (@NumberField.RingOfIntegers K inst)
-            (@CommSemiring.toCommMonoid (@NumberField.RingOfIntegers K inst)
-              (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
-                (@NumberField.instCommRingRingOfIntegers K inst)))
-            (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst))
-          (@NumberField.RingOfIntegers K inst)
-          (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))
-          (@Algebra.id (@NumberField.RingOfIntegers K inst)
-            (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
-              (@NumberField.instCommRingRingOfIntegers K inst)))) := by
+        (@Localization (@NumberField.RingOfIntegers K inst) (@CommSemiring.toCommMonoid (@NumberField.RingOfIntegers K inst) (@CommRing.toCommSemiring
+  (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))) (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst))
+        (@OreLocalization.instCommSemiring (@NumberField.RingOfIntegers K inst) (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
+  (@NumberField.instCommRingRingOfIntegers K inst)) (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst) (@OreLocalization.oreSetComm
+  (@NumberField.RingOfIntegers K inst) (@CommSemiring.toCommMonoid (@NumberField.RingOfIntegers K inst) (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K
+  inst) (@NumberField.instCommRingRingOfIntegers K inst))) (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)))
+        (@OreLocalization.instAlgebra (@NumberField.RingOfIntegers K inst) (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst) (@CommRing.toCommSemiring
+  (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))) (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)
+  (@OreLocalization.oreSetComm (@NumberField.RingOfIntegers K inst) (@CommSemiring.toCommMonoid (@NumberField.RingOfIntegers K inst) (@CommRing.toCommSemiring
+  (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))) (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst))
+  (@NumberField.RingOfIntegers K inst) (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))
+  (@Algebra.id (@NumberField.RingOfIntegers K inst) (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K
+  inst)))) := by
   intro l hl K inst
   exact Localization.isLocalization
 
@@ -71,52 +56,31 @@ theorem UpperTheory.Reformulated.B.StandardLattice.aux6 :
     ∀ (l : Nat) [hl : Fact (Nat.Prime l)] (K : Type) [inst : Field K] [@NumberField K inst]
       (y : ↥(@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)),
       @IsUnit K
-        (@MonoidWithZero.toMonoid K
-          (@GroupWithZero.toMonoidWithZero K
-            (@DivisionSemiring.toGroupWithZero K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))))
+        (@MonoidWithZero.toMonoid K (@GroupWithZero.toMonoidWithZero K (@DivisionSemiring.toGroupWithZero K (@Semifield.toDivisionSemiring K (@Field.toSemifield K
+  inst)))))
         (@DFunLike.coe
-          (@RingHom (@NumberField.RingOfIntegers K inst) K
-            (@Semiring.toNonAssocSemiring (@NumberField.RingOfIntegers K inst)
-              (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst)
-                (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
-                  (@NumberField.instCommRingRingOfIntegers K inst))))
-            (@Semiring.toNonAssocSemiring K
-              (@CommSemiring.toSemiring K (@Semifield.toCommSemiring K (@Field.toSemifield K inst)))))
+          (@RingHom (@NumberField.RingOfIntegers K inst) K (@Semiring.toNonAssocSemiring (@NumberField.RingOfIntegers K inst) (@CommSemiring.toSemiring
+  (@NumberField.RingOfIntegers K inst) (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))))
+  (@Semiring.toNonAssocSemiring K (@CommSemiring.toSemiring K (@Semifield.toCommSemiring K (@Field.toSemifield K inst)))))
           (@NumberField.RingOfIntegers K inst) (fun (x : @NumberField.RingOfIntegers K inst) ↦ K)
-          (@RingHom.instFunLike (@NumberField.RingOfIntegers K inst) K
-            (@Semiring.toNonAssocSemiring (@NumberField.RingOfIntegers K inst)
-              (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst)
-                (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
-                  (@NumberField.instCommRingRingOfIntegers K inst))))
-            (@Semiring.toNonAssocSemiring K
-              (@CommSemiring.toSemiring K (@Semifield.toCommSemiring K (@Field.toSemifield K inst)))))
-          (@Algebra.algebraMap (@NumberField.RingOfIntegers K inst) K
-            (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))
-            (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))
-            (@NumberField.RingOfIntegers.instAlgebra_1 K inst))
+          (@RingHom.instFunLike (@NumberField.RingOfIntegers K inst) K (@Semiring.toNonAssocSemiring (@NumberField.RingOfIntegers K inst) (@CommSemiring.toSemiring
+  (@NumberField.RingOfIntegers K inst) (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))))
+  (@Semiring.toNonAssocSemiring K (@CommSemiring.toSemiring K (@Semifield.toCommSemiring K (@Field.toSemifield K inst)))))
+          (@Algebra.algebraMap (@NumberField.RingOfIntegers K inst) K (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
+  (@NumberField.instCommRingRingOfIntegers K inst)) (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))
+  (@NumberField.RingOfIntegers.instAlgebra_1 K inst))
           (@Subtype.val (@NumberField.RingOfIntegers K inst)
             (fun (x : @NumberField.RingOfIntegers K inst) ↦
               @Membership.mem (@NumberField.RingOfIntegers K inst)
-                (@Submonoid (@NumberField.RingOfIntegers K inst)
-                  (@MulZeroOneClass.toMulOneClass (@NumberField.RingOfIntegers K inst)
-                    (@instMulZeroOneClassOfSemiring (@NumberField.RingOfIntegers K inst)
-                      (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst)
-                        (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
-                          (@NumberField.instCommRingRingOfIntegers K inst))))))
-                (@SetLike.instMembership
-                  (@Submonoid (@NumberField.RingOfIntegers K inst)
-                    (@MulZeroOneClass.toMulOneClass (@NumberField.RingOfIntegers K inst)
-                      (@instMulZeroOneClassOfSemiring (@NumberField.RingOfIntegers K inst)
-                        (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst)
-                          (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
-                            (@NumberField.instCommRingRingOfIntegers K inst))))))
-                  (@NumberField.RingOfIntegers K inst)
-                  (@Submonoid.instSetLike (@NumberField.RingOfIntegers K inst)
-                    (@MulZeroOneClass.toMulOneClass (@NumberField.RingOfIntegers K inst)
-                      (@instMulZeroOneClassOfSemiring (@NumberField.RingOfIntegers K inst)
-                        (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst)
-                          (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
-                            (@NumberField.instCommRingRingOfIntegers K inst)))))))
+                (@Submonoid (@NumberField.RingOfIntegers K inst) (@MulZeroOneClass.toMulOneClass (@NumberField.RingOfIntegers K inst) (@instMulZeroOneClassOfSemiring
+  (@NumberField.RingOfIntegers K inst) (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst) (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K
+  inst) (@NumberField.instCommRingRingOfIntegers K inst))))))
+                (@SetLike.instMembership (@Submonoid (@NumberField.RingOfIntegers K inst) (@MulZeroOneClass.toMulOneClass (@NumberField.RingOfIntegers K inst)
+  (@instMulZeroOneClassOfSemiring (@NumberField.RingOfIntegers K inst) (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst) (@CommRing.toCommSemiring
+  (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst)))))) (@NumberField.RingOfIntegers K inst) (@Submonoid.instSetLike
+  (@NumberField.RingOfIntegers K inst) (@MulZeroOneClass.toMulOneClass (@NumberField.RingOfIntegers K inst) (@instMulZeroOneClassOfSemiring
+  (@NumberField.RingOfIntegers K inst) (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst) (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K
+  inst) (@NumberField.instCommRingRingOfIntegers K inst)))))))
                 (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst) x)
             y)) := by
   intro l hl K inst _ y
@@ -134,46 +98,30 @@ noncomputable def UpperTheory.Reformulated.B.StandardLattice.rlToK :
           [inst : Field K] →
             [@NumberField K inst] →
               @RingHom (@UpperTheory.Reformulated.B.StandardLattice.Rl l hl K inst) K
-                (@Semiring.toNonAssocSemiring (@UpperTheory.Reformulated.B.StandardLattice.Rl l hl K inst)
-                  (@OreLocalization.instSemiring (@NumberField.RingOfIntegers K inst)
-                    (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst)
-                      (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
-                        (@NumberField.instCommRingRingOfIntegers K inst)))
-                    (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)
-                    (@OreLocalization.oreSetComm (@NumberField.RingOfIntegers K inst)
-                      (@CommRing.toCommMonoid (@NumberField.RingOfIntegers K inst)
-                        (@NumberField.instCommRingRingOfIntegers K inst))
-                      (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst))))
-                (@Semiring.toNonAssocSemiring K
-                  (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))) :=
+                (@Semiring.toNonAssocSemiring (@UpperTheory.Reformulated.B.StandardLattice.Rl l hl K inst) (@OreLocalization.instSemiring (@NumberField.RingOfIntegers K inst)
+  (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst) (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
+  (@NumberField.instCommRingRingOfIntegers K inst))) (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst) (@OreLocalization.oreSetComm
+  (@NumberField.RingOfIntegers K inst) (@CommRing.toCommMonoid (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))
+  (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst))))
+                (@Semiring.toNonAssocSemiring K (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))) :=
     fun (l : Nat) [hl : Fact (Nat.Prime l)] (K : Type) [inst : Field K] [inst_1 : @NumberField K inst] ↦
       @IsLocalization.lift (@NumberField.RingOfIntegers K inst)
         (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))
         (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst) (@UpperTheory.Reformulated.B.StandardLattice.Rl l hl K inst)
-        (@OreLocalization.instCommSemiring (@NumberField.RingOfIntegers K inst)
-          (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))
-          (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)
-          (@OreLocalization.oreSetComm (@NumberField.RingOfIntegers K inst)
-            (@CommRing.toCommMonoid (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))
-            (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)))
-        (@OreLocalization.instAlgebra (@NumberField.RingOfIntegers K inst)
-          (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst)
-            (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
-              (@NumberField.instCommRingRingOfIntegers K inst)))
-          (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)
-          (@OreLocalization.oreSetComm (@NumberField.RingOfIntegers K inst)
-            (@CommRing.toCommMonoid (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))
-            (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst))
-          (@NumberField.RingOfIntegers K inst)
-          (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))
-          (@Algebra.id (@NumberField.RingOfIntegers K inst)
-            (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
-              (@NumberField.instCommRingRingOfIntegers K inst))))
+        (@OreLocalization.instCommSemiring (@NumberField.RingOfIntegers K inst) (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
+  (@NumberField.instCommRingRingOfIntegers K inst)) (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst) (@OreLocalization.oreSetComm
+  (@NumberField.RingOfIntegers K inst) (@CommRing.toCommMonoid (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))
+  (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)))
+        (@OreLocalization.instAlgebra (@NumberField.RingOfIntegers K inst) (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst) (@CommRing.toCommSemiring
+  (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))) (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)
+  (@OreLocalization.oreSetComm (@NumberField.RingOfIntegers K inst) (@CommRing.toCommMonoid (@NumberField.RingOfIntegers K inst)
+  (@NumberField.instCommRingRingOfIntegers K inst)) (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)) (@NumberField.RingOfIntegers K inst)
+  (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst)) (@Algebra.id (@NumberField.RingOfIntegers K
+  inst) (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))))
         K (@Semifield.toCommSemiring K (@Field.toSemifield K inst)) (@UpperTheory.Reformulated.B.StandardLattice.aux5 l hl K inst)
-        (@Algebra.algebraMap (@NumberField.RingOfIntegers K inst) K
-          (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))
-          (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))
-          (@NumberField.RingOfIntegers.instAlgebra_1 K inst))
+        (@Algebra.algebraMap (@NumberField.RingOfIntegers K inst) K (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
+  (@NumberField.instCommRingRingOfIntegers K inst)) (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))
+  (@NumberField.RingOfIntegers.instAlgebra_1 K inst))
         (@UpperTheory.Reformulated.B.StandardLattice.aux6 l hl K inst inst_1)
 
 @[reducible] noncomputable def UpperTheory.Reformulated.B.StandardLattice.rlAlgebra :
@@ -183,23 +131,17 @@ noncomputable def UpperTheory.Reformulated.B.StandardLattice.rlToK :
           [inst : Field K] →
             [@NumberField K inst] →
               @Algebra (@UpperTheory.Reformulated.B.StandardLattice.Rl l hl K inst) K
-                (@OreLocalization.instCommSemiring (@NumberField.RingOfIntegers K inst)
-                  (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
-                    (@NumberField.instCommRingRingOfIntegers K inst))
-                  (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)
-                  (@OreLocalization.oreSetComm (@NumberField.RingOfIntegers K inst)
-                    (@CommRing.toCommMonoid (@NumberField.RingOfIntegers K inst)
-                      (@NumberField.instCommRingRingOfIntegers K inst))
-                    (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)))
+                (@OreLocalization.instCommSemiring (@NumberField.RingOfIntegers K inst) (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
+  (@NumberField.instCommRingRingOfIntegers K inst)) (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst) (@OreLocalization.oreSetComm
+  (@NumberField.RingOfIntegers K inst) (@CommRing.toCommMonoid (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))
+  (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)))
                 (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))) :=
     fun (l : Nat) [hl : Fact (Nat.Prime l)] (K : Type) [inst : Field K] [inst_1 : @NumberField K inst] ↦
       @RingHom.toAlgebra (@UpperTheory.Reformulated.B.StandardLattice.Rl l hl K inst) K
-        (@OreLocalization.instCommSemiring (@NumberField.RingOfIntegers K inst)
-          (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))
-          (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)
-          (@OreLocalization.oreSetComm (@NumberField.RingOfIntegers K inst)
-            (@CommRing.toCommMonoid (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))
-            (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)))
+        (@OreLocalization.instCommSemiring (@NumberField.RingOfIntegers K inst) (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
+  (@NumberField.instCommRingRingOfIntegers K inst)) (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst) (@OreLocalization.oreSetComm
+  (@NumberField.RingOfIntegers K inst) (@CommRing.toCommMonoid (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))
+  (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)))
         (@Semifield.toCommSemiring K (@Field.toSemifield K inst)) (@UpperTheory.Reformulated.B.StandardLattice.rlToK l hl K inst inst_1)
 attribute [local instance] UpperTheory.Reformulated.B.StandardLattice.rlAlgebra
 
@@ -215,15 +157,10 @@ attribute [local instance] UpperTheory.Reformulated.B.StandardLattice.rlAlgebra
                         (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))
                         (@AddCommGroup.toAddCommMonoid V inst_2)] →
                     @_root_.Module (@UpperTheory.Reformulated.B.StandardLattice.Rl l hl K inst) V
-                      (@OreLocalization.instSemiring (@NumberField.RingOfIntegers K inst)
-                        (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst)
-                          (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
-                            (@NumberField.instCommRingRingOfIntegers K inst)))
-                        (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)
-                        (@OreLocalization.oreSetComm (@NumberField.RingOfIntegers K inst)
-                          (@CommRing.toCommMonoid (@NumberField.RingOfIntegers K inst)
-                            (@NumberField.instCommRingRingOfIntegers K inst))
-                          (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)))
+                      (@OreLocalization.instSemiring (@NumberField.RingOfIntegers K inst) (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst) (@CommRing.toCommSemiring
+  (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))) (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)
+  (@OreLocalization.oreSetComm (@NumberField.RingOfIntegers K inst) (@CommRing.toCommMonoid (@NumberField.RingOfIntegers K inst)
+  (@NumberField.instCommRingRingOfIntegers K inst)) (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)))
                       (@AddCommGroup.toAddCommMonoid V inst_2) :=
     fun (l : Nat) [hl : Fact (Nat.Prime l)] (K : Type) [inst : Field K] [inst_1 : @NumberField K inst] (V : Type)
         [inst_2 : AddCommGroup V]
@@ -233,23 +170,16 @@ attribute [local instance] UpperTheory.Reformulated.B.StandardLattice.rlAlgebra
       @Module.compHom K (@UpperTheory.Reformulated.B.StandardLattice.Rl l hl K inst) V
         (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))
         (@AddCommGroup.toAddCommMonoid V inst_2) inst_3
-        (@OreLocalization.instSemiring (@NumberField.RingOfIntegers K inst)
-          (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst)
-            (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
-              (@NumberField.instCommRingRingOfIntegers K inst)))
-          (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)
-          (@OreLocalization.oreSetComm (@NumberField.RingOfIntegers K inst)
-            (@CommRing.toCommMonoid (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))
-            (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)))
-        (@Algebra.algebraMap (@UpperTheory.Reformulated.B.StandardLattice.Rl l hl K inst) K
-          (@OreLocalization.instCommSemiring (@NumberField.RingOfIntegers K inst)
-            (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))
-            (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)
-            (@OreLocalization.oreSetComm (@NumberField.RingOfIntegers K inst)
-              (@CommRing.toCommMonoid (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))
-              (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)))
-          (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))
-          (@UpperTheory.Reformulated.B.StandardLattice.rlAlgebra l hl K inst inst_1))
+        (@OreLocalization.instSemiring (@NumberField.RingOfIntegers K inst) (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst) (@CommRing.toCommSemiring
+  (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))) (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)
+  (@OreLocalization.oreSetComm (@NumberField.RingOfIntegers K inst) (@CommRing.toCommMonoid (@NumberField.RingOfIntegers K inst)
+  (@NumberField.instCommRingRingOfIntegers K inst)) (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)))
+        (@Algebra.algebraMap (@UpperTheory.Reformulated.B.StandardLattice.Rl l hl K inst) K (@OreLocalization.instCommSemiring (@NumberField.RingOfIntegers K inst)
+  (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))
+  (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst) (@OreLocalization.oreSetComm (@NumberField.RingOfIntegers K inst) (@CommRing.toCommMonoid
+  (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst)) (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)))
+  (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))) (@UpperTheory.Reformulated.B.StandardLattice.rlAlgebra l hl K
+  inst inst_1))
 
 noncomputable def UpperTheory.Reformulated.B.StandardLattice.atL :
     (l : Nat) →
@@ -265,25 +195,18 @@ noncomputable def UpperTheory.Reformulated.B.StandardLattice.atL :
                         (@AddCommGroup.toAddCommMonoid V inst_2)] →
                     [inst_4 :
                         @_root_.Module (@NumberField.RingOfIntegers K inst) V
-                          (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst)
-                            (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
-                              (@NumberField.instCommRingRingOfIntegers K inst)))
+                          (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst) (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
+  (@NumberField.instCommRingRingOfIntegers K inst)))
                           (@AddCommGroup.toAddCommMonoid V inst_2)] →
                       @Submodule (@NumberField.RingOfIntegers K inst) V
-                          (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst)
-                            (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
-                              (@NumberField.instCommRingRingOfIntegers K inst)))
+                          (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst) (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
+  (@NumberField.instCommRingRingOfIntegers K inst)))
                           (@AddCommGroup.toAddCommMonoid V inst_2) inst_4 →
                         @Submodule (@UpperTheory.Reformulated.B.StandardLattice.Rl l hl K inst) V
-                          (@OreLocalization.instSemiring (@NumberField.RingOfIntegers K inst)
-                            (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst)
-                              (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
-                                (@NumberField.instCommRingRingOfIntegers K inst)))
-                            (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)
-                            (@OreLocalization.oreSetComm (@NumberField.RingOfIntegers K inst)
-                              (@CommRing.toCommMonoid (@NumberField.RingOfIntegers K inst)
-                                (@NumberField.instCommRingRingOfIntegers K inst))
-                              (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)))
+                          (@OreLocalization.instSemiring (@NumberField.RingOfIntegers K inst) (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst) (@CommRing.toCommSemiring
+  (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))) (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)
+  (@OreLocalization.oreSetComm (@NumberField.RingOfIntegers K inst) (@CommRing.toCommMonoid (@NumberField.RingOfIntegers K inst)
+  (@NumberField.instCommRingRingOfIntegers K inst)) (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)))
                           (@AddCommGroup.toAddCommMonoid V inst_2)
                           (@UpperTheory.Reformulated.B.StandardLattice.rlModule l hl K inst inst_1 V inst_2 inst_3) :=
     fun (l : Nat) [hl : Fact (Nat.Prime l)] (K : Type) [inst : Field K] [inst_1 : @NumberField K inst] {V : Type}
@@ -293,39 +216,21 @@ noncomputable def UpperTheory.Reformulated.B.StandardLattice.atL :
             (@AddCommGroup.toAddCommMonoid V inst_2)]
         [inst_4 :
           @_root_.Module (@NumberField.RingOfIntegers K inst) V
-            (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst)
-              (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
-                (@NumberField.instCommRingRingOfIntegers K inst)))
+            (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst) (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
+  (@NumberField.instCommRingRingOfIntegers K inst)))
             (@AddCommGroup.toAddCommMonoid V inst_2)]
-        (L :
-          @Submodule (@NumberField.RingOfIntegers K inst) V
-            (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst)
-              (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
-                (@NumberField.instCommRingRingOfIntegers K inst)))
-            (@AddCommGroup.toAddCommMonoid V inst_2) inst_4) ↦
+        (L : @Submodule (@NumberField.RingOfIntegers K inst) V (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst) (@CommRing.toCommSemiring
+  (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))) (@AddCommGroup.toAddCommMonoid V inst_2) inst_4) ↦
       @Submodule.span (@UpperTheory.Reformulated.B.StandardLattice.Rl l hl K inst) V
-        (@OreLocalization.instSemiring (@NumberField.RingOfIntegers K inst)
-          (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst)
-            (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
-              (@NumberField.instCommRingRingOfIntegers K inst)))
-          (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)
-          (@OreLocalization.oreSetComm (@NumberField.RingOfIntegers K inst)
-            (@CommRing.toCommMonoid (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))
-            (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)))
+        (@OreLocalization.instSemiring (@NumberField.RingOfIntegers K inst) (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst) (@CommRing.toCommSemiring
+  (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))) (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)
+  (@OreLocalization.oreSetComm (@NumberField.RingOfIntegers K inst) (@CommRing.toCommMonoid (@NumberField.RingOfIntegers K inst)
+  (@NumberField.instCommRingRingOfIntegers K inst)) (@UpperTheory.Reformulated.B.StandardLattice.Ml l hl K inst)))
         (@AddCommGroup.toAddCommMonoid V inst_2) (@UpperTheory.Reformulated.B.StandardLattice.rlModule l hl K inst inst_1 V inst_2 inst_3)
-        (@SetLike.coe
-          (@Submodule (@NumberField.RingOfIntegers K inst) V
-            (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst)
-              (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
-                (@NumberField.instCommRingRingOfIntegers K inst)))
-            (@AddCommGroup.toAddCommMonoid V inst_2) inst_4)
-          V
-          (@Submodule.setLike (@NumberField.RingOfIntegers K inst) V
-            (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst)
-              (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K inst)
-                (@NumberField.instCommRingRingOfIntegers K inst)))
-            (@AddCommGroup.toAddCommMonoid V inst_2) inst_4)
-          L)
+        (@SetLike.coe (@Submodule (@NumberField.RingOfIntegers K inst) V (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst) (@CommRing.toCommSemiring
+  (@NumberField.RingOfIntegers K inst) (@NumberField.instCommRingRingOfIntegers K inst))) (@AddCommGroup.toAddCommMonoid V inst_2) inst_4) V (@Submodule.setLike
+  (@NumberField.RingOfIntegers K inst) V (@CommSemiring.toSemiring (@NumberField.RingOfIntegers K inst) (@CommRing.toCommSemiring (@NumberField.RingOfIntegers K
+  inst) (@NumberField.instCommRingRingOfIntegers K inst))) (@AddCommGroup.toAddCommMonoid V inst_2) inst_4) L)
 
 theorem UpperTheory.Reformulated.B.StandardLattice.mem_atL_iff : ∀ (l : ℕ) [hl : Fact (Nat.Prime l)] (K : Type) [inst : Field K] [inst_1 : NumberField K] {V : Type}
   [inst_2 : AddCommGroup V] [inst_3 : Module K V] [inst_4 : Module (NumberField.RingOfIntegers K) V]
