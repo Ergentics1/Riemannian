@@ -16,156 +16,86 @@ noncomputable def UpperTheory.Reformulated.B.placeRankTwoOne.inUJ :
     {n : Nat} → (Fin n → Bool) → Matrix (Fin n) (Fin n) Complex → Prop :=
     fun {n : Nat} (ε : Fin n → Bool) (g : Matrix (Fin n) (Fin n) Complex) ↦
       @Eq (Matrix (Fin n) (Fin n) Complex)
-        (@HMul.hMul (Matrix (Fin n) (Fin n) Complex) (Matrix (Fin n) (Fin n) Complex) (Matrix (Fin n) (Fin n) Complex)
-          (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid (Fin n) (Fin n) (Fin n) Complex (Fin.fintype n) Complex.instMul
-            Complex.instAddCommMonoid)
-          (@HMul.hMul (Matrix (Fin n) (Fin n) Complex) (Matrix (Fin n) (Fin n) Complex) (Matrix (Fin n) (Fin n) Complex)
-            (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid (Fin n) (Fin n) (Fin n) Complex (Fin.fintype n) Complex.instMul
-              Complex.instAddCommMonoid)
-            (@Matrix.conjTranspose (Fin n) (Fin n) Complex
-              (@InvolutiveStar.toStar Complex
-                (@StarAddMonoid.toInvolutiveStar Complex
-                  (@AddCommMonoid.toAddMonoid Complex
-                    (@NonUnitalNonAssocSemiring.toAddCommMonoid Complex
-                      (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Complex
-                        (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing Complex
-                          (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Complex Complex.instNonUnitalCommRing)))))
-                  (@StarRing.toStarAddMonoid Complex
-                    (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Complex
-                      (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing Complex
-                        (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Complex Complex.instNonUnitalCommRing)))
-                    Complex.instStarRing)))
-              g)
-            (@UpperTheory.Reformulated.B.placeRankTwoOne.Jm n ε))
-          g)
+        (@HMul.hMul (Matrix (Fin n) (Fin n) Complex) (Matrix (Fin n) (Fin n) Complex) (Matrix (Fin n) (Fin n) Complex) (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid
+  (Fin n) (Fin n) (Fin n) Complex (Fin.fintype n) Complex.instMul Complex.instAddCommMonoid) (@HMul.hMul (Matrix (Fin n) (Fin n) Complex) (Matrix (Fin n) (Fin
+  n) Complex) (Matrix (Fin n) (Fin n) Complex) (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid (Fin n) (Fin n) (Fin n) Complex (Fin.fintype n) Complex.instMul
+  Complex.instAddCommMonoid) (@Matrix.conjTranspose (Fin n) (Fin n) Complex (@InvolutiveStar.toStar Complex (@StarAddMonoid.toInvolutiveStar Complex
+  (@AddCommMonoid.toAddMonoid Complex (@NonUnitalNonAssocSemiring.toAddCommMonoid Complex (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Complex
+  (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing Complex (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Complex Complex.instNonUnitalCommRing)))))
+  (@StarRing.toStarAddMonoid Complex (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Complex (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing Complex
+  (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Complex Complex.instNonUnitalCommRing))) Complex.instStarRing))) g)
+  (@UpperTheory.Reformulated.B.placeRankTwoOne.Jm n ε)) g)
         (@UpperTheory.Reformulated.B.placeRankTwoOne.Jm n ε)
 
 theorem UpperTheory.Reformulated.B.placeRankTwoOne.aux3 :
     ∀ {n : Nat} (ε : Fin n → Bool)
       {g h :
         @Units (Matrix (Fin n) (Fin n) Complex)
-          (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-            (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))},
+          (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))},
       @Membership.mem
-          (@Units (Matrix (Fin n) (Fin n) Complex)
-            (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-              (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-          (Set
-            (@Units (Matrix (Fin n) (Fin n) Complex)
-              (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
-          (@Set.instMembership
-            (@Units (Matrix (Fin n) (Fin n) Complex)
-              (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
+          (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n))))
+          (Set (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n)))))
+          (@Set.instMembership (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex
+  Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
           (@Set.ofPred
-            (@Units (Matrix (Fin n) (Fin n) Complex)
-              (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
+            (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n))))
             fun
-              (g :
-                @Units (Matrix (Fin n) (Fin n) Complex)
-                  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                    (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) ↦
+              (g : @Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n)))) ↦
             @UpperTheory.Reformulated.B.placeRankTwoOne.inUJ n ε
-              (@Units.val (Matrix (Fin n) (Fin n) Complex)
-                (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))
-                g))
+              (@Units.val (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n))) g))
           g →
         @Membership.mem
-            (@Units (Matrix (Fin n) (Fin n) Complex)
-              (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-            (Set
-              (@Units (Matrix (Fin n) (Fin n) Complex)
-                (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
-            (@Set.instMembership
-              (@Units (Matrix (Fin n) (Fin n) Complex)
-                (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
+            (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n))))
+            (Set (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n)))))
+            (@Set.instMembership (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex
+  Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
             (@Set.ofPred
-              (@Units (Matrix (Fin n) (Fin n) Complex)
-                (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
+              (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n))))
               fun
-                (g :
-                  @Units (Matrix (Fin n) (Fin n) Complex)
-                    (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                      (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) ↦
+                (g : @Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n)))) ↦
               @UpperTheory.Reformulated.B.placeRankTwoOne.inUJ n ε
-                (@Units.val (Matrix (Fin n) (Fin n) Complex)
-                  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                    (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))
-                  g))
+                (@Units.val (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n))) g))
             h →
           @Membership.mem
-            (@Units (Matrix (Fin n) (Fin n) Complex)
-              (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-            (Set
-              (@Units (Matrix (Fin n) (Fin n) Complex)
-                (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
-            (@Set.instMembership
-              (@Units (Matrix (Fin n) (Fin n) Complex)
-                (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
+            (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n))))
+            (Set (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n)))))
+            (@Set.instMembership (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex
+  Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
             (@Set.ofPred
-              (@Units (Matrix (Fin n) (Fin n) Complex)
-                (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
+              (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n))))
               fun
-                (g :
-                  @Units (Matrix (Fin n) (Fin n) Complex)
-                    (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                      (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) ↦
+                (g : @Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n)))) ↦
               @UpperTheory.Reformulated.B.placeRankTwoOne.inUJ n ε
-                (@Units.val (Matrix (Fin n) (Fin n) Complex)
-                  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                    (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))
-                  g))
-            (@HMul.hMul
-              (@Units (Matrix (Fin n) (Fin n) Complex)
-                (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-              (@Units (Matrix (Fin n) (Fin n) Complex)
-                (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-              (@Units (Matrix (Fin n) (Fin n) Complex)
-                (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-              (@instHMul
-                (@Units (Matrix (Fin n) (Fin n) Complex)
-                  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                    (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                (@MulOne.toMul
-                  (@Units (Matrix (Fin n) (Fin n) Complex)
-                    (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                      (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                  (@MulOneClass.toMulOne
-                    (@Units (Matrix (Fin n) (Fin n) Complex)
-                      (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                        (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                    (@Monoid.toMulOneClass
-                      (@Units (Matrix (Fin n) (Fin n) Complex)
-                        (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                          (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                      (@DivInvMonoid.toMonoid
-                        (@Units (Matrix (Fin n) (Fin n) Complex)
-                          (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                            (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                        (@Group.toDivInvMonoid
-                          (@Units (Matrix (Fin n) (Fin n) Complex)
-                            (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                              (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n)
-                                (instDecidableEqFin n))))
-                          (@Units.instGroup (Matrix (Fin n) (Fin n) Complex)
-                            (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                              (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n)
-                                (instDecidableEqFin n))))))))))
-              g h) := by
+                (@Units.val (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n))) g))
+            (@HMul.hMul (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n)))) (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin
+  n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n)
+  Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@instHMul (@Units (Matrix (Fin n) (Fin n) Complex)
+  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
+  (@MulOne.toMul (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex
+  Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@MulOneClass.toMulOne (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix
+  (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@Monoid.toMulOneClass (@Units
+  (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n)
+  (instDecidableEqFin n)))) (@DivInvMonoid.toMonoid (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
+  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@Group.toDivInvMonoid (@Units (Matrix (Fin n) (Fin n)
+  Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
+  (@Units.instGroup (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n)))))))))) g h) := by
   intro n ε g h hg hh
   have hg' : g.val.conjTranspose * Jm ε * g.val = Jm ε := hg
   have hh' : h.val.conjTranspose * Jm ε * h.val = Jm ε := hh
@@ -178,102 +108,39 @@ theorem UpperTheory.Reformulated.B.placeRankTwoOne.aux3 :
 theorem UpperTheory.Reformulated.B.placeRankTwoOne.aux4 :
     ∀ {n : Nat} (ε : Fin n → Bool),
       @Eq (Matrix (Fin n) (Fin n) Complex)
-        (@HMul.hMul (Matrix (Fin n) (Fin n) Complex) (Matrix (Fin n) (Fin n) Complex) (Matrix (Fin n) (Fin n) Complex)
-          (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid (Fin n) (Fin n) (Fin n) Complex (Fin.fintype n) Complex.instMul
-            Complex.instAddCommMonoid)
-          (@HMul.hMul (Matrix (Fin n) (Fin n) Complex) (Matrix (Fin n) (Fin n) Complex) (Matrix (Fin n) (Fin n) Complex)
-            (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid (Fin n) (Fin n) (Fin n) Complex (Fin.fintype n) Complex.instMul
-              Complex.instAddCommMonoid)
-            (@Matrix.conjTranspose (Fin n) (Fin n) Complex
-              (@InvolutiveStar.toStar Complex
-                (@StarAddMonoid.toInvolutiveStar Complex
-                  (@AddCommMonoid.toAddMonoid Complex
-                    (@NonUnitalNonAssocSemiring.toAddCommMonoid Complex
-                      (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Complex
-                        (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing Complex
-                          (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Complex Complex.instNonUnitalCommRing)))))
-                  (@StarRing.toStarAddMonoid Complex
-                    (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Complex
-                      (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing Complex
-                        (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Complex Complex.instNonUnitalCommRing)))
-                    Complex.instStarRing)))
-              (@Units.val (Matrix (Fin n) (Fin n) Complex)
-                (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))
-                (@OfNat.ofNat
-                  (@Units (Matrix (Fin n) (Fin n) Complex)
-                    (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                      (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                  (nat_lit 1)
-                  (@One.toOfNat1
-                    (@Units (Matrix (Fin n) (Fin n) Complex)
-                      (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                        (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                    (@MulOne.toOne
-                      (@Units (Matrix (Fin n) (Fin n) Complex)
-                        (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                          (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                      (@MulOneClass.toMulOne
-                        (@Units (Matrix (Fin n) (Fin n) Complex)
-                          (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                            (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                        (@Monoid.toMulOneClass
-                          (@Units (Matrix (Fin n) (Fin n) Complex)
-                            (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                              (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n)
-                                (instDecidableEqFin n))))
-                          (@DivInvMonoid.toMonoid
-                            (@Units (Matrix (Fin n) (Fin n) Complex)
-                              (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                                (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n)
-                                  (instDecidableEqFin n))))
-                            (@Group.toDivInvMonoid
-                              (@Units (Matrix (Fin n) (Fin n) Complex)
-                                (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                                  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n)
-                                    (instDecidableEqFin n))))
-                              (@Units.instGroup (Matrix (Fin n) (Fin n) Complex)
-                                (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                                  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n)
-                                    (instDecidableEqFin n)))))))))))))
-            (@UpperTheory.Reformulated.B.placeRankTwoOne.Jm n ε))
-          (@Units.val (Matrix (Fin n) (Fin n) Complex)
-            (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-              (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))
-            (@OfNat.ofNat
-              (@Units (Matrix (Fin n) (Fin n) Complex)
-                (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-              (nat_lit 1)
-              (@One.toOfNat1
-                (@Units (Matrix (Fin n) (Fin n) Complex)
-                  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                    (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                (@MulOne.toOne
-                  (@Units (Matrix (Fin n) (Fin n) Complex)
-                    (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                      (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                  (@MulOneClass.toMulOne
-                    (@Units (Matrix (Fin n) (Fin n) Complex)
-                      (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                        (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                    (@Monoid.toMulOneClass
-                      (@Units (Matrix (Fin n) (Fin n) Complex)
-                        (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                          (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                      (@DivInvMonoid.toMonoid
-                        (@Units (Matrix (Fin n) (Fin n) Complex)
-                          (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                            (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                        (@Group.toDivInvMonoid
-                          (@Units (Matrix (Fin n) (Fin n) Complex)
-                            (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                              (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n)
-                                (instDecidableEqFin n))))
-                          (@Units.instGroup (Matrix (Fin n) (Fin n) Complex)
-                            (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                              (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n)
-                                (instDecidableEqFin n)))))))))))))
+        (@HMul.hMul (Matrix (Fin n) (Fin n) Complex) (Matrix (Fin n) (Fin n) Complex) (Matrix (Fin n) (Fin n) Complex) (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid
+  (Fin n) (Fin n) (Fin n) Complex (Fin.fintype n) Complex.instMul Complex.instAddCommMonoid) (@HMul.hMul (Matrix (Fin n) (Fin n) Complex) (Matrix (Fin n) (Fin
+  n) Complex) (Matrix (Fin n) (Fin n) Complex) (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid (Fin n) (Fin n) (Fin n) Complex (Fin.fintype n) Complex.instMul
+  Complex.instAddCommMonoid) (@Matrix.conjTranspose (Fin n) (Fin n) Complex (@InvolutiveStar.toStar Complex (@StarAddMonoid.toInvolutiveStar Complex
+  (@AddCommMonoid.toAddMonoid Complex (@NonUnitalNonAssocSemiring.toAddCommMonoid Complex (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Complex
+  (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing Complex (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Complex Complex.instNonUnitalCommRing)))))
+  (@StarRing.toStarAddMonoid Complex (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Complex (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing Complex
+  (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Complex Complex.instNonUnitalCommRing))) Complex.instStarRing))) (@Units.val (Matrix (Fin n) (Fin n) Complex)
+  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))
+  (@OfNat.ofNat (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex
+  Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (nat_lit 1) (@One.toOfNat1 (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix
+  (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@MulOne.toOne (@Units (Matrix (Fin
+  n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n)
+  (instDecidableEqFin n)))) (@MulOneClass.toMulOne (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
+  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@Monoid.toMulOneClass (@Units (Matrix (Fin n) (Fin n)
+  Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
+  (@DivInvMonoid.toMonoid (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex
+  Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@Group.toDivInvMonoid (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix
+  (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@Units.instGroup (Matrix (Fin n)
+  (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n)
+  (instDecidableEqFin n))))))))))))) (@UpperTheory.Reformulated.B.placeRankTwoOne.Jm n ε)) (@Units.val (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid
+  (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))) (@OfNat.ofNat (@Units (Matrix
+  (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n)
+  (instDecidableEqFin n)))) (nat_lit 1) (@One.toOfNat1 (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
+  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@MulOne.toOne (@Units (Matrix (Fin n) (Fin n) Complex)
+  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
+  (@MulOneClass.toMulOne (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex
+  Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@Monoid.toMulOneClass (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix
+  (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@DivInvMonoid.toMonoid (@Units
+  (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n)
+  (instDecidableEqFin n)))) (@Group.toDivInvMonoid (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
+  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@Units.instGroup (Matrix (Fin n) (Fin n) Complex)
+  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))))))))))
         (@UpperTheory.Reformulated.B.placeRankTwoOne.Jm n ε) := by
   intro n ε
   change (1 : Matrix (Fin n) (Fin n) ℂ).conjTranspose * Jm ε * 1 = Jm ε
@@ -283,85 +150,49 @@ theorem UpperTheory.Reformulated.B.placeRankTwoOne.aux5 :
     ∀ {n : Nat} (ε : Fin n → Bool)
       {g :
         @Units (Matrix (Fin n) (Fin n) Complex)
-          (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-            (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))},
+          (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))},
       @Membership.mem
-          (@Units (Matrix (Fin n) (Fin n) Complex)
-            (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-              (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-          (Set
-            (@Units (Matrix (Fin n) (Fin n) Complex)
-              (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
-          (@Set.instMembership
-            (@Units (Matrix (Fin n) (Fin n) Complex)
-              (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
+          (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n))))
+          (Set (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n)))))
+          (@Set.instMembership (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex
+  Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
           (@Set.ofPred
-            (@Units (Matrix (Fin n) (Fin n) Complex)
-              (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
+            (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n))))
             fun
-              (g :
-                @Units (Matrix (Fin n) (Fin n) Complex)
-                  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                    (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) ↦
+              (g : @Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n)))) ↦
             @UpperTheory.Reformulated.B.placeRankTwoOne.inUJ n ε
-              (@Units.val (Matrix (Fin n) (Fin n) Complex)
-                (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))
-                g))
+              (@Units.val (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n))) g))
           g →
         @Membership.mem
-          (@Units (Matrix (Fin n) (Fin n) Complex)
-            (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-              (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-          (Set
-            (@Units (Matrix (Fin n) (Fin n) Complex)
-              (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
-          (@Set.instMembership
-            (@Units (Matrix (Fin n) (Fin n) Complex)
-              (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
+          (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n))))
+          (Set (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n)))))
+          (@Set.instMembership (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex
+  Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
           (@Set.ofPred
-            (@Units (Matrix (Fin n) (Fin n) Complex)
-              (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
+            (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n))))
             fun
-              (g :
-                @Units (Matrix (Fin n) (Fin n) Complex)
-                  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                    (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) ↦
+              (g : @Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n)))) ↦
             @UpperTheory.Reformulated.B.placeRankTwoOne.inUJ n ε
-              (@Units.val (Matrix (Fin n) (Fin n) Complex)
-                (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))
-                g))
-          (@Inv.inv
-            (@Units (Matrix (Fin n) (Fin n) Complex)
-              (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-            (@InvOneClass.toInv
-              (@Units (Matrix (Fin n) (Fin n) Complex)
-                (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-              (@DivInvOneMonoid.toInvOneClass
-                (@Units (Matrix (Fin n) (Fin n) Complex)
-                  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                    (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                (@DivisionMonoid.toDivInvOneMonoid
-                  (@Units (Matrix (Fin n) (Fin n) Complex)
-                    (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                      (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                  (@Group.toDivisionMonoid
-                    (@Units (Matrix (Fin n) (Fin n) Complex)
-                      (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                        (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                    (@Units.instGroup (Matrix (Fin n) (Fin n) Complex)
-                      (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                        (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))))))
-            g) := by
+              (@Units.val (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n))) g))
+          (@Inv.inv (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n)))) (@InvOneClass.toInv (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
+  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@DivInvOneMonoid.toInvOneClass (@Units (Matrix (Fin n) (Fin
+  n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin
+  n)))) (@DivisionMonoid.toDivInvOneMonoid (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin
+  n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@Group.toDivisionMonoid (@Units (Matrix (Fin n) (Fin n) Complex)
+  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
+  (@Units.instGroup (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n)))))))) g) := by
   intro n ε g hg
   have hg' : g.val.conjTranspose * Jm ε * g.val = Jm ε := hg
   change (g⁻¹).val.conjTranspose * Jm ε * (g⁻¹).val = Jm ε
@@ -375,81 +206,46 @@ noncomputable def UpperTheory.Reformulated.B.placeRankTwoOne.UJ :
     {n : Nat} →
       (Fin n → Bool) →
         @Subgroup
-          (@Units (Matrix (Fin n) (Fin n) Complex)
-            (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-              (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-          (@Units.instGroup (Matrix (Fin n) (Fin n) Complex)
-            (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-              (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) :=
+          (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n))))
+          (@Units.instGroup (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n)))) :=
     fun {n : Nat} (ε : Fin n → Bool) ↦
       @Subgroup.mk
-        (@Units (Matrix (Fin n) (Fin n) Complex)
-          (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-            (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-        (@Units.instGroup (Matrix (Fin n) (Fin n) Complex)
-          (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-            (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
+        (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n))))
+        (@Units.instGroup (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n))))
         (@Submonoid.mk
-          (@Units (Matrix (Fin n) (Fin n) Complex)
-            (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-              (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-          (@Monoid.toMulOneClass
-            (@Units (Matrix (Fin n) (Fin n) Complex)
-              (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-            (@DivInvMonoid.toMonoid
-              (@Units (Matrix (Fin n) (Fin n) Complex)
-                (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-              (@Group.toDivInvMonoid
-                (@Units (Matrix (Fin n) (Fin n) Complex)
-                  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                    (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                (@Units.instGroup (Matrix (Fin n) (Fin n) Complex)
-                  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                    (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))))
+          (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n))))
+          (@Monoid.toMulOneClass (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex
+  Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@DivInvMonoid.toMonoid (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix
+  (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@Group.toDivInvMonoid (@Units
+  (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n)
+  (instDecidableEqFin n)))) (@Units.instGroup (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n)
+  Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))))
           (@Subsemigroup.mk
-            (@Units (Matrix (Fin n) (Fin n) Complex)
-              (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-            (@MulOne.toMul
-              (@Units (Matrix (Fin n) (Fin n) Complex)
-                (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-              (@MulOneClass.toMulOne
-                (@Units (Matrix (Fin n) (Fin n) Complex)
-                  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                    (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                (@Monoid.toMulOneClass
-                  (@Units (Matrix (Fin n) (Fin n) Complex)
-                    (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                      (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                  (@DivInvMonoid.toMonoid
-                    (@Units (Matrix (Fin n) (Fin n) Complex)
-                      (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                        (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                    (@Group.toDivInvMonoid
-                      (@Units (Matrix (Fin n) (Fin n) Complex)
-                        (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                          (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                      (@Units.instGroup (Matrix (Fin n) (Fin n) Complex)
-                        (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                          (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n)
-                            (instDecidableEqFin n)))))))))
+            (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n))))
+            (@MulOne.toMul (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex
+  Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@MulOneClass.toMulOne (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix
+  (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@Monoid.toMulOneClass (@Units
+  (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n)
+  (instDecidableEqFin n)))) (@DivInvMonoid.toMonoid (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
+  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@Group.toDivInvMonoid (@Units (Matrix (Fin n) (Fin n)
+  Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
+  (@Units.instGroup (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n)))))))))
             (@Set.ofPred
-              (@Units (Matrix (Fin n) (Fin n) Complex)
-                (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
+              (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n))))
               fun
-                (g :
-                  @Units (Matrix (Fin n) (Fin n) Complex)
-                    (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                      (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) ↦
+                (g : @Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n)))) ↦
               @UpperTheory.Reformulated.B.placeRankTwoOne.inUJ n ε
-                (@Units.val (Matrix (Fin n) (Fin n) Complex)
-                  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                    (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))
-                  g))
+                (@Units.val (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n))) g))
             (@UpperTheory.Reformulated.B.placeRankTwoOne.aux3 n ε))
           (@UpperTheory.Reformulated.B.placeRankTwoOne.aux4 n ε))
         (@UpperTheory.Reformulated.B.placeRankTwoOne.aux5 n ε)
@@ -459,116 +255,62 @@ noncomputable def UpperTheory.Reformulated.B.placeRankTwoOne.UJ :
     fun (n : Nat) (ε : Fin n → Bool) ↦
       @borel (↥(@UpperTheory.Reformulated.B.placeRankTwoOne.UJ n ε))
         (@instTopologicalSpaceSubtype
-          (@Units (Matrix (Fin n) (Fin n) Complex)
-            (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-              (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
+          (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n))))
           (fun
-              (x :
-                @Units (Matrix (Fin n) (Fin n) Complex)
-                  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                    (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) ↦
+              (x : @Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n)))) ↦
             @Membership.mem
-              (@Units (Matrix (Fin n) (Fin n) Complex)
-                (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-              (@Subgroup
-                (@Units (Matrix (Fin n) (Fin n) Complex)
-                  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                    (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                (@Units.instGroup (Matrix (Fin n) (Fin n) Complex)
-                  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                    (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
-              (@SetLike.instMembership
-                (@Subgroup
-                  (@Units (Matrix (Fin n) (Fin n) Complex)
-                    (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                      (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                  (@Units.instGroup (Matrix (Fin n) (Fin n) Complex)
-                    (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                      (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
-                (@Units (Matrix (Fin n) (Fin n) Complex)
-                  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                    (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                (@Subgroup.instSetLike
-                  (@Units (Matrix (Fin n) (Fin n) Complex)
-                    (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                      (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                  (@Units.instGroup (Matrix (Fin n) (Fin n) Complex)
-                    (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                      (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))))
+              (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n))))
+              (@Subgroup (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n)))) (@Units.instGroup (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
+  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
+              (@SetLike.instMembership (@Subgroup (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n)
+  Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@Units.instGroup (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n)
+  (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))) (@Units (Matrix (Fin n) (Fin n) Complex)
+  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
+  (@Subgroup.instSetLike (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex
+  Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@Units.instGroup (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n)
+  Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))))
               (@UpperTheory.Reformulated.B.placeRankTwoOne.UJ n ε) x)
-          (@Units.instTopologicalSpaceUnits (Matrix (Fin n) (Fin n) Complex)
-            (@instTopologicalSpaceMatrix (Fin n) (Fin n) Complex
-              (@UniformSpace.toTopologicalSpace Complex
-                (@PseudoMetricSpace.toUniformSpace Complex
-                  (@SeminormedRing.toPseudoMetricSpace Complex
-                    (@SeminormedCommRing.toSeminormedRing Complex
-                      (@NormedCommRing.toSeminormedCommRing Complex
-                        (@CommCStarAlgebra.toNormedCommRing Complex instCommCStarAlgebraComplex)))))))
-            (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-              (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
+          (@Units.instTopologicalSpaceUnits (Matrix (Fin n) (Fin n) Complex) (@instTopologicalSpaceMatrix (Fin n) (Fin n) Complex (@UniformSpace.toTopologicalSpace
+  Complex (@PseudoMetricSpace.toUniformSpace Complex (@SeminormedRing.toPseudoMetricSpace Complex (@SeminormedCommRing.toSeminormedRing Complex
+  (@NormedCommRing.toSeminormedCommRing Complex (@CommCStarAlgebra.toNormedCommRing Complex instCommCStarAlgebraComplex))))))) (@Semiring.toMonoid (Matrix (Fin
+  n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
 attribute [local instance] UpperTheory.Reformulated.B.placeRankTwoOne.instMeasurableSpaceUJ
 
 theorem UpperTheory.Reformulated.B.placeRankTwoOne.aux8 :
     ∀ {n : Nat} (ε : Fin n → Bool),
       @IsTopologicalGroup (↥(@UpperTheory.Reformulated.B.placeRankTwoOne.UJ n ε))
         (@instTopologicalSpaceSubtype
-          (@Units (Matrix (Fin n) (Fin n) Complex)
-            (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-              (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
+          (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n))))
           (fun
-              (x :
-                @Units (Matrix (Fin n) (Fin n) Complex)
-                  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                    (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) ↦
+              (x : @Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n)))) ↦
             @Membership.mem
-              (@Units (Matrix (Fin n) (Fin n) Complex)
-                (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-              (@Subgroup
-                (@Units (Matrix (Fin n) (Fin n) Complex)
-                  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                    (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                (@Units.instGroup (Matrix (Fin n) (Fin n) Complex)
-                  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                    (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
-              (@SetLike.instMembership
-                (@Subgroup
-                  (@Units (Matrix (Fin n) (Fin n) Complex)
-                    (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                      (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                  (@Units.instGroup (Matrix (Fin n) (Fin n) Complex)
-                    (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                      (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
-                (@Units (Matrix (Fin n) (Fin n) Complex)
-                  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                    (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                (@Subgroup.instSetLike
-                  (@Units (Matrix (Fin n) (Fin n) Complex)
-                    (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                      (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                  (@Units.instGroup (Matrix (Fin n) (Fin n) Complex)
-                    (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                      (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))))
+              (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n))))
+              (@Subgroup (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n)))) (@Units.instGroup (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
+  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
+              (@SetLike.instMembership (@Subgroup (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n)
+  Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@Units.instGroup (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n)
+  (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))) (@Units (Matrix (Fin n) (Fin n) Complex)
+  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
+  (@Subgroup.instSetLike (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex
+  Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@Units.instGroup (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n)
+  Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))))
               (@UpperTheory.Reformulated.B.placeRankTwoOne.UJ n ε) x)
-          (@Units.instTopologicalSpaceUnits (Matrix (Fin n) (Fin n) Complex)
-            (@instTopologicalSpaceMatrix (Fin n) (Fin n) Complex
-              (@UniformSpace.toTopologicalSpace Complex
-                (@PseudoMetricSpace.toUniformSpace Complex
-                  (@SeminormedRing.toPseudoMetricSpace Complex
-                    (@SeminormedCommRing.toSeminormedRing Complex
-                      (@NormedCommRing.toSeminormedCommRing Complex
-                        (@CommCStarAlgebra.toNormedCommRing Complex instCommCStarAlgebraComplex)))))))
-            (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-              (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
-        (@Subgroup.toGroup
-          (@Units (Matrix (Fin n) (Fin n) Complex)
-            (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-              (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-          (@Units.instGroup (Matrix (Fin n) (Fin n) Complex)
-            (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-              (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-          (@UpperTheory.Reformulated.B.placeRankTwoOne.UJ n ε)) := by
+          (@Units.instTopologicalSpaceUnits (Matrix (Fin n) (Fin n) Complex) (@instTopologicalSpaceMatrix (Fin n) (Fin n) Complex (@UniformSpace.toTopologicalSpace
+  Complex (@PseudoMetricSpace.toUniformSpace Complex (@SeminormedRing.toPseudoMetricSpace Complex (@SeminormedCommRing.toSeminormedRing Complex
+  (@NormedCommRing.toSeminormedCommRing Complex (@CommCStarAlgebra.toNormedCommRing Complex instCommCStarAlgebraComplex))))))) (@Semiring.toMonoid (Matrix (Fin
+  n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
+        (@Subgroup.toGroup (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex
+  Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@Units.instGroup (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n)
+  Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@UpperTheory.Reformulated.B.placeRankTwoOne.UJ n
+  ε)) := by
   intro n ε
   infer_instance
 
@@ -576,54 +318,29 @@ theorem UpperTheory.Reformulated.B.placeRankTwoOne.aux9 :
     ∀ (n : Nat) (ε : Fin n → Bool),
       @BorelSpace (↥(@UpperTheory.Reformulated.B.placeRankTwoOne.UJ n ε))
         (@instTopologicalSpaceSubtype
-          (@Units (Matrix (Fin n) (Fin n) Complex)
-            (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-              (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
+          (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n))))
           (fun
-              (x :
-                @Units (Matrix (Fin n) (Fin n) Complex)
-                  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                    (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) ↦
+              (x : @Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n)))) ↦
             @Membership.mem
-              (@Units (Matrix (Fin n) (Fin n) Complex)
-                (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-              (@Subgroup
-                (@Units (Matrix (Fin n) (Fin n) Complex)
-                  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                    (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                (@Units.instGroup (Matrix (Fin n) (Fin n) Complex)
-                  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                    (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
-              (@SetLike.instMembership
-                (@Subgroup
-                  (@Units (Matrix (Fin n) (Fin n) Complex)
-                    (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                      (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                  (@Units.instGroup (Matrix (Fin n) (Fin n) Complex)
-                    (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                      (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
-                (@Units (Matrix (Fin n) (Fin n) Complex)
-                  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                    (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                (@Subgroup.instSetLike
-                  (@Units (Matrix (Fin n) (Fin n) Complex)
-                    (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                      (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                  (@Units.instGroup (Matrix (Fin n) (Fin n) Complex)
-                    (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                      (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))))
+              (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n))))
+              (@Subgroup (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n)))) (@Units.instGroup (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
+  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
+              (@SetLike.instMembership (@Subgroup (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n)
+  Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@Units.instGroup (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n)
+  (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))) (@Units (Matrix (Fin n) (Fin n) Complex)
+  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
+  (@Subgroup.instSetLike (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex
+  Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@Units.instGroup (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n)
+  Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))))
               (@UpperTheory.Reformulated.B.placeRankTwoOne.UJ n ε) x)
-          (@Units.instTopologicalSpaceUnits (Matrix (Fin n) (Fin n) Complex)
-            (@instTopologicalSpaceMatrix (Fin n) (Fin n) Complex
-              (@UniformSpace.toTopologicalSpace Complex
-                (@PseudoMetricSpace.toUniformSpace Complex
-                  (@SeminormedRing.toPseudoMetricSpace Complex
-                    (@SeminormedCommRing.toSeminormedRing Complex
-                      (@NormedCommRing.toSeminormedCommRing Complex
-                        (@CommCStarAlgebra.toNormedCommRing Complex instCommCStarAlgebraComplex)))))))
-            (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-              (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
+          (@Units.instTopologicalSpaceUnits (Matrix (Fin n) (Fin n) Complex) (@instTopologicalSpaceMatrix (Fin n) (Fin n) Complex (@UniformSpace.toTopologicalSpace
+  Complex (@PseudoMetricSpace.toUniformSpace Complex (@SeminormedRing.toPseudoMetricSpace Complex (@SeminormedCommRing.toSeminormedRing Complex
+  (@NormedCommRing.toSeminormedCommRing Complex (@CommCStarAlgebra.toNormedCommRing Complex instCommCStarAlgebraComplex))))))) (@Semiring.toMonoid (Matrix (Fin
+  n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
         (UpperTheory.Reformulated.B.placeRankTwoOne.instMeasurableSpaceUJ n ε) := by
   intro n ε
   exact ⟨rfl⟩
@@ -685,54 +402,29 @@ theorem UpperTheory.Reformulated.B.placeRankTwoOne.laurent_T_neg_one_mul_T_one :
     ∀ (n : Nat) (ε : Fin n → Bool),
       @LocallyCompactSpace (↥(@UpperTheory.Reformulated.B.placeRankTwoOne.UJ n ε))
         (@instTopologicalSpaceSubtype
-          (@Units (Matrix (Fin n) (Fin n) Complex)
-            (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-              (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
+          (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n))))
           (fun
-              (x :
-                @Units (Matrix (Fin n) (Fin n) Complex)
-                  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                    (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) ↦
+              (x : @Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n)))) ↦
             @Membership.mem
-              (@Units (Matrix (Fin n) (Fin n) Complex)
-                (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-              (@Subgroup
-                (@Units (Matrix (Fin n) (Fin n) Complex)
-                  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                    (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                (@Units.instGroup (Matrix (Fin n) (Fin n) Complex)
-                  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                    (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
-              (@SetLike.instMembership
-                (@Subgroup
-                  (@Units (Matrix (Fin n) (Fin n) Complex)
-                    (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                      (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                  (@Units.instGroup (Matrix (Fin n) (Fin n) Complex)
-                    (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                      (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
-                (@Units (Matrix (Fin n) (Fin n) Complex)
-                  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                    (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                (@Subgroup.instSetLike
-                  (@Units (Matrix (Fin n) (Fin n) Complex)
-                    (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                      (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                  (@Units.instGroup (Matrix (Fin n) (Fin n) Complex)
-                    (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                      (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))))
+              (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n))))
+              (@Subgroup (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n)))) (@Units.instGroup (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
+  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
+              (@SetLike.instMembership (@Subgroup (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n)
+  Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@Units.instGroup (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n)
+  (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))) (@Units (Matrix (Fin n) (Fin n) Complex)
+  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
+  (@Subgroup.instSetLike (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex
+  Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@Units.instGroup (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n)
+  Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))))
               (@UpperTheory.Reformulated.B.placeRankTwoOne.UJ n ε) x)
-          (@Units.instTopologicalSpaceUnits (Matrix (Fin n) (Fin n) Complex)
-            (@instTopologicalSpaceMatrix (Fin n) (Fin n) Complex
-              (@UniformSpace.toTopologicalSpace Complex
-                (@PseudoMetricSpace.toUniformSpace Complex
-                  (@SeminormedRing.toPseudoMetricSpace Complex
-                    (@SeminormedCommRing.toSeminormedRing Complex
-                      (@NormedCommRing.toSeminormedCommRing Complex
-                        (@CommCStarAlgebra.toNormedCommRing Complex instCommCStarAlgebraComplex)))))))
-            (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-              (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))) := by
+          (@Units.instTopologicalSpaceUnits (Matrix (Fin n) (Fin n) Complex) (@instTopologicalSpaceMatrix (Fin n) (Fin n) Complex (@UniformSpace.toTopologicalSpace
+  Complex (@PseudoMetricSpace.toUniformSpace Complex (@SeminormedRing.toPseudoMetricSpace Complex (@SeminormedCommRing.toSeminormedRing Complex
+  (@NormedCommRing.toSeminormedCommRing Complex (@CommCStarAlgebra.toNormedCommRing Complex instCommCStarAlgebraComplex))))))) (@Semiring.toMonoid (Matrix (Fin
+  n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))) := by
   intro n ε
   haveI : LocallyCompactSpace (Matrix (Fin n) (Fin n) ℂ) :=
     inferInstanceAs (LocallyCompactSpace (Fin n → Fin n → ℂ))
@@ -740,63 +432,34 @@ theorem UpperTheory.Reformulated.B.placeRankTwoOne.laurent_T_neg_one_mul_T_one :
 
 noncomputable def UpperTheory.Reformulated.B.placeRankTwoOne.muG : {n : ℕ} → (ε : Fin n → Bool) → MeasureTheory.Measure ↥(UpperTheory.Reformulated.B.placeRankTwoOne.UJ ε) := fun {n : Nat} (ε : Fin n → Bool) ↦
       @MeasureTheory.Measure.haar (↥(@UpperTheory.Reformulated.B.placeRankTwoOne.UJ n ε))
-        (@Subgroup.toGroup
-          (@Units (Matrix (Fin n) (Fin n) Complex)
-            (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-              (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-          (@Units.instGroup (Matrix (Fin n) (Fin n) Complex)
-            (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-              (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-          (@UpperTheory.Reformulated.B.placeRankTwoOne.UJ n ε))
+        (@Subgroup.toGroup (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex
+  Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@Units.instGroup (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n)
+  Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@UpperTheory.Reformulated.B.placeRankTwoOne.UJ n
+  ε))
         (@instTopologicalSpaceSubtype
-          (@Units (Matrix (Fin n) (Fin n) Complex)
-            (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-              (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
+          (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n))))
           (fun
-              (x :
-                @Units (Matrix (Fin n) (Fin n) Complex)
-                  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                    (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) ↦
+              (x : @Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n)))) ↦
             @Membership.mem
-              (@Units (Matrix (Fin n) (Fin n) Complex)
-                (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-              (@Subgroup
-                (@Units (Matrix (Fin n) (Fin n) Complex)
-                  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                    (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                (@Units.instGroup (Matrix (Fin n) (Fin n) Complex)
-                  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                    (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
-              (@SetLike.instMembership
-                (@Subgroup
-                  (@Units (Matrix (Fin n) (Fin n) Complex)
-                    (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                      (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                  (@Units.instGroup (Matrix (Fin n) (Fin n) Complex)
-                    (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                      (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
-                (@Units (Matrix (Fin n) (Fin n) Complex)
-                  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                    (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                (@Subgroup.instSetLike
-                  (@Units (Matrix (Fin n) (Fin n) Complex)
-                    (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                      (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                  (@Units.instGroup (Matrix (Fin n) (Fin n) Complex)
-                    (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                      (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))))
+              (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n))))
+              (@Subgroup (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n)))) (@Units.instGroup (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
+  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
+              (@SetLike.instMembership (@Subgroup (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n)
+  Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@Units.instGroup (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n)
+  (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))) (@Units (Matrix (Fin n) (Fin n) Complex)
+  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
+  (@Subgroup.instSetLike (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex
+  Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@Units.instGroup (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n)
+  Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))))
               (@UpperTheory.Reformulated.B.placeRankTwoOne.UJ n ε) x)
-          (@Units.instTopologicalSpaceUnits (Matrix (Fin n) (Fin n) Complex)
-            (@instTopologicalSpaceMatrix (Fin n) (Fin n) Complex
-              (@UniformSpace.toTopologicalSpace Complex
-                (@PseudoMetricSpace.toUniformSpace Complex
-                  (@SeminormedRing.toPseudoMetricSpace Complex
-                    (@SeminormedCommRing.toSeminormedRing Complex
-                      (@NormedCommRing.toSeminormedCommRing Complex
-                        (@CommCStarAlgebra.toNormedCommRing Complex instCommCStarAlgebraComplex)))))))
-            (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-              (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
+          (@Units.instTopologicalSpaceUnits (Matrix (Fin n) (Fin n) Complex) (@instTopologicalSpaceMatrix (Fin n) (Fin n) Complex (@UniformSpace.toTopologicalSpace
+  Complex (@PseudoMetricSpace.toUniformSpace Complex (@SeminormedRing.toPseudoMetricSpace Complex (@SeminormedCommRing.toSeminormedRing Complex
+  (@NormedCommRing.toSeminormedCommRing Complex (@CommCStarAlgebra.toNormedCommRing Complex instCommCStarAlgebraComplex))))))) (@Semiring.toMonoid (Matrix (Fin
+  n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
         (@UpperTheory.Reformulated.B.placeRankTwoOne.aux8 n ε) (UpperTheory.Reformulated.B.placeRankTwoOne.instMeasurableSpaceUJ n ε) (UpperTheory.Reformulated.B.placeRankTwoOne.aux9 n ε)
         (UpperTheory.Reformulated.B.placeRankTwoOne.laurent_T_neg_one_mul_T_one n ε)
 
@@ -811,46 +474,26 @@ noncomputable def UpperTheory.Reformulated.B.placeRankTwoOne.hs :
 noncomputable def UpperTheory.Reformulated.B.placeRankTwoOne.hsG : {n : ℕ} → {ε : Fin n → Bool} → ↥(UpperTheory.Reformulated.B.placeRankTwoOne.UJ ε) → ℝ := fun {n : Nat} {ε : Fin n → Bool} (g : ↥(@UpperTheory.Reformulated.B.placeRankTwoOne.UJ n ε)) ↦
       @UpperTheory.Reformulated.B.placeRankTwoOne.hs n
         (@Units.val (Matrix (Fin n) (Fin n) Complex)
-          (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-            (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))
+          (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))
           (@Subtype.val
-            (@Units (Matrix (Fin n) (Fin n) Complex)
-              (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
+            (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n))))
             (fun
-                (x :
-                  @Units (Matrix (Fin n) (Fin n) Complex)
-                    (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                      (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) ↦
+                (x : @Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n)))) ↦
               @Membership.mem
-                (@Units (Matrix (Fin n) (Fin n) Complex)
-                  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                    (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                (@Subgroup
-                  (@Units (Matrix (Fin n) (Fin n) Complex)
-                    (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                      (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                  (@Units.instGroup (Matrix (Fin n) (Fin n) Complex)
-                    (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                      (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
-                (@SetLike.instMembership
-                  (@Subgroup
-                    (@Units (Matrix (Fin n) (Fin n) Complex)
-                      (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                        (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                    (@Units.instGroup (Matrix (Fin n) (Fin n) Complex)
-                      (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                        (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
-                  (@Units (Matrix (Fin n) (Fin n) Complex)
-                    (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                      (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                  (@Subgroup.instSetLike
-                    (@Units (Matrix (Fin n) (Fin n) Complex)
-                      (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                        (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
-                    (@Units.instGroup (Matrix (Fin n) (Fin n) Complex)
-                      (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
-                        (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))))
+                (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n))))
+                (@Subgroup (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring
+  (Fin.fintype n) (instDecidableEqFin n)))) (@Units.instGroup (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex)
+  (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))))
+                (@SetLike.instMembership (@Subgroup (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n)
+  Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@Units.instGroup (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n)
+  (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))) (@Units (Matrix (Fin n) (Fin n) Complex)
+  (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))
+  (@Subgroup.instSetLike (@Units (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n) Complex) (@Matrix.semiring (Fin n) Complex
+  Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n)))) (@Units.instGroup (Matrix (Fin n) (Fin n) Complex) (@Semiring.toMonoid (Matrix (Fin n) (Fin n)
+  Complex) (@Matrix.semiring (Fin n) Complex Complex.instSemiring (Fin.fintype n) (instDecidableEqFin n))))))
                 (@UpperTheory.Reformulated.B.placeRankTwoOne.UJ n ε) x)
             g))
 
@@ -864,20 +507,16 @@ noncomputable def UpperTheory.Reformulated.B.placeRankTwoOne.VolGrowth :
               (@DFunLike.coe
                 (@MeasureTheory.Measure (↥(@UpperTheory.Reformulated.B.placeRankTwoOne.UJ n ε)) (UpperTheory.Reformulated.B.placeRankTwoOne.instMeasurableSpaceUJ n ε))
                 (Set ↥(@UpperTheory.Reformulated.B.placeRankTwoOne.UJ n ε)) (fun (x : Set ↥(@UpperTheory.Reformulated.B.placeRankTwoOne.UJ n ε)) ↦ ENNReal)
-                (@MeasureTheory.Measure.instFunLike (↥(@UpperTheory.Reformulated.B.placeRankTwoOne.UJ n ε))
-                  (UpperTheory.Reformulated.B.placeRankTwoOne.instMeasurableSpaceUJ n ε))
+                (@MeasureTheory.Measure.instFunLike (↥(@UpperTheory.Reformulated.B.placeRankTwoOne.UJ n ε)) (UpperTheory.Reformulated.B.placeRankTwoOne.instMeasurableSpaceUJ
+  n ε))
                 (@UpperTheory.Reformulated.B.placeRankTwoOne.muG n ε)
                 (@Set.ofPred ↥(@UpperTheory.Reformulated.B.placeRankTwoOne.UJ n ε) fun (g : ↥(@UpperTheory.Reformulated.B.placeRankTwoOne.UJ n ε)) ↦
                   @LE.le Real Real.instLE (@UpperTheory.Reformulated.B.placeRankTwoOne.hsG n ε g)
-                    (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
-                      R (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
-              (ENNReal.ofReal
-                (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) C
-                  (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid))) R
-                    (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
-                      (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
-                      (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid))) n
-                        (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))))
+                    (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid))) R (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit
+  2))))))
+              (ENNReal.ofReal (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) C (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real
+  Real.instMonoid))) R (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) (@HPow.hPow Nat Nat Nat
+  (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid))) n (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))))
 
 section Helpers
 open MeasureTheory Matrix
