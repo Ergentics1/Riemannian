@@ -8,8 +8,7 @@ noncomputable def UpperTheory.Reformulated.B.CardinalityOfBand.band :
     (m : Nat) → Nat → Nat → Fin m → Bool :=
     fun (m a b : Nat) (i : Fin m) ↦
       @Decidable.decide (And (@LE.le Nat instLENat a (@Fin.val m i)) (@LT.lt Nat instLTNat (@Fin.val m i) b))
-        (@instDecidableAnd (@LE.le Nat instLENat a (@Fin.val m i)) (@LT.lt Nat instLTNat (@Fin.val m i) b)
-          (a.decLe (@Fin.val m i)) ((@Fin.val m i).decLt b))
+        (@instDecidableAnd (@LE.le Nat instLENat a (@Fin.val m i)) (@LT.lt Nat instLTNat (@Fin.val m i) b) (a.decLe (@Fin.val m i)) ((@Fin.val m i).decLt b))
 
 theorem UpperTheory.Reformulated.B.CardinalityOfBand.card_band :
     ∀ (m a b : Nat),
